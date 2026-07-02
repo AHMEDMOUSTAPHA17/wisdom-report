@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: rgb(255 255 255);
+    --foreground: rgb(9 9 11);
+    --card: rgb(255 255 255);
+    --card-foreground: rgb(9 9 11);
+    --popover: rgb(255 255 255);
+    --popover-foreground: rgb(9 9 11);
+    --primary: rgb(24 24 27);
+    --primary-foreground: rgb(250 250 250);
+    --secondary: rgb(244 244 245);
+    --secondary-foreground: rgb(24 24 27);
+    --muted: rgb(244 244 245);
+    --muted-foreground: rgb(113 113 122);
+    --accent: rgb(244 244 245);
+    --accent-foreground: rgb(24 24 27);
+    --destructive: rgb(239 68 68);
+    --border: rgb(228 228 231);
+    --input: rgb(228 228 231);
+    --ring: rgb(24 24 27);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: rgb(9 9 11);
+    --foreground: rgb(250 250 250);
+    --card: rgb(9 9 11);
+    --card-foreground: rgb(250 250 250);
+    --popover: rgb(9 9 11);
+    --popover-foreground: rgb(250 250 250);
+    --primary: rgb(250 250 250);
+    --primary-foreground: rgb(24 24 27);
+    --secondary: rgb(39 39 42);
+    --secondary-foreground: rgb(250 250 250);
+    --muted: rgb(39 39 42);
+    --muted-foreground: rgb(161 161 170);
+    --accent: rgb(39 39 42);
+    --accent-foreground: rgb(250 250 250);
+    --destructive: rgb(127 29 29);
+    --border: rgb(39 39 42);
+    --input: rgb(39 39 42);
+    --ring: rgb(212 212 216);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-slate-200 outline-none;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Custom Utilities for Polished Feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184);
+}
+
+/* RTL Specific Overrides if needed */
+[dir="rtl"] {
+  /* RTL specific styles */
+}
+
+@media print {
+  /* DEFINITIVE UI REMOVAL */
+  header, nav, aside, section[class*="w-[440px]"], 
+  .print-hidden, .no-print, button, .sidebar, 
+  [role="banner"], [role="navigation"] {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* UNCONSTRAIN ALL CONTAINERS */
+  html, body, #root, [class*="h-screen"], main, section {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0 !important;
+  }
+
+  #report-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .preview-content {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    page-break-after: auto !important;
+  }
+
+  /* PAGINATION LOGIC */
+  .page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .section-header {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* PREVENT CONTENT CUTOFFS */
+  .p-4, .p-5, .p-6, .p-8, .p-10, .p-12, 
+  .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, 
+  tr, .card {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    position: relative !important;
+  }
+
+  .report-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-top: 1px solid #eee !important;
+    margin-top: 5mm !important;
+    width: 100% !important;
+  }
+
+  /* CHART & TABLE SAFETY */
+  table, .recharts-responsive-container, svg {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    max-width: 100% !important;
+  }
+
+  /* STRIP UI DECORATIONS */
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

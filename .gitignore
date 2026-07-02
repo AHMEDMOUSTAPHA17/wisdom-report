@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+out/
+build/
+*.exe
+*.zip
+*.tar.gz
